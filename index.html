@@ -2,13 +2,25 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Montréal Metro Rent Map | Compare rent by métro station</title>
+<title>Montréal Metro Rent Map | Arnaud Joakim</title>
 <meta name="description" content="Compare monthly asking rents within 800 m of Montréal métro stations. Explore studios to 3-bedroom homes by budget, line and number of stops. English and French.">
-<meta name="theme-color" content="#fafaf7">
+<meta name="theme-color" content="#FFFAF2">
+<link rel="icon" type="image/svg+xml" href="../brand/icons/favicon.svg">
+<link rel="icon" sizes="32x32" href="../brand/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../brand/icons/apple-touch-icon.png">
+<link rel="icon" sizes="192x192" href="../brand/icons/app-192.png">
+<link rel="icon" sizes="512x512" href="../brand/icons/app-512.png">
+<meta property="og:image" content="https://arnaudjoakim.com/brand/images/montreal-metro-rent-map.png">
+<meta property="og:image:alt" content="Map of Montréal métro stations with sample monthly asking rents">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../brand/brand.css">
+<link rel="stylesheet" href="../brand/site.css">
 <link rel="canonical" href="https://arnaudjoakim.com/montreal-metro-rent-map/">
 <meta property="og:type" content="website"><meta property="og:title" content="Montréal Metro Rent Map"><meta property="og:description" content="What could you save by moving two métro stops? Compare apartment rents across Greater Montréal.">
 <meta property="og:url" content="https://arnaudjoakim.com/montreal-metro-rent-map/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230c564b'/%3E%3Cpath d='M8 29V12L20 24 32 12V29' stroke='white' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+
 <style>
 /* Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
@@ -193,9 +205,22 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
 @media(max-width:625px){#beds button{flex-direction:column;font-size:14px;line-height:1.08;padding:3px 0;min-height:44px}#beds .inter{display:none}#beds .frac{font-size:12.5px;font-weight:400;margin-top:3px}#beds{height:52px}.linekey button{min-height:42px}}
 @media(max-width:360px){.nav{gap:1px}.nav button,.nav .solid{min-width:34px}.brand h1{font-size:15px}.filters{grid-template-columns:1.35fr 1fr}.filters label{font-size:11.5px}.filters .box{gap:3px;padding-inline:6px}#ideas,#detail{padding:14px}.stamp{max-width:99px}.linekey{gap:0;padding-inline:4px}.linekey button{padding-inline:2px}}
 </style>
+<link rel="stylesheet" href="map.css">
+<style id="aj-stats-style">
+#aj-stats{box-sizing:border-box;color:#0B1833;background:#FFFAF2;font:450 15px/1.45 var(--aj-text,sans-serif);padding:6px 20px;text-align:center}
+#aj-stats [hidden]{display:none!important}
+#aj-stats button{display:inline-flex;align-items:center;justify-content:center;font:700 14px/1.25 var(--aj-text,sans-serif);min-height:44px;padding:8px 16px;color:#1645B5;background:#FFFAF2;border:1px solid #1645B5;border-radius:24px;cursor:pointer}
+#aj-stats button:is(:hover,:focus-visible){background:#C5E6FF;color:#0B1833}
+#aj-stats button:focus-visible{outline:3px solid #1645B5;outline-offset:3px}
+#aj-stats #aj-options{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}
+#aj-prompt{position:fixed;bottom:12px;right:12px;z-index:1000;text-align:left;padding:16px 18px;width:min(390px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;color:#0B1833;background:#FFFAF2;border:1px solid #657592;border-radius:20px;box-shadow:0 6px 24px #0b183326}
+#aj-prompt p{color:inherit;font:inherit;margin:0 0 12px}
+#aj-prompt div{display:flex;gap:12px}#aj-prompt button{flex:1}
+@media print{#aj-stats{display:none}}
+</style>
 </head>
-<body>
-<header><div class="shell"><a class="brand" href="./"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#093e36"/><path d="M10 31V13L22 25L34 13V31" stroke="#fff" fill="none" stroke-width="4" stroke-linejoin="round"/><circle cx="10" cy="31" r="4" fill="#ffb66a"/><circle cx="34" cy="31" r="4" fill="#9ff0c3"/></svg><h1>Montréal Metro Rent Map</h1></a><nav class="nav"><button id="guide"></button><button class="outline" id="lang">FR</button><button class="solid" id="share"></button></nav></div></header>
+<body class="aj-app">
+<header><div class="shell"><div class="joint"><a class="aj-sign" id="home-link" href="../" aria-label="Arnaud Joakim home"><img width="42" height="42" src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a><a class="brand" href="./"><h1>Montréal Metro Rent Map</h1></a></div><nav class="nav"><button id="guide"></button><button class="outline" id="lang">FR</button><button class="solid" id="share"></button></nav></div></header>
 <main class="shell">
 <noscript>This interactive map needs JavaScript. Cette carte interactive requiert JavaScript. <a href="https://www.lou-ka.com/en/near">Lou-Ka</a></noscript>
 <div class="filters">
@@ -215,7 +240,7 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
 </div>
 <div id="announce" class="sr" role="status"></div>
 </main>
-<footer class="shell spread small"><div id="credit"></div><div class="row"><button id="revert"></button>&nbsp; · &nbsp;<a href="https://arnaudjoakim.com/">Arnaud Joakim</a>&nbsp; · &nbsp;<a href="https://github.com/arnoarno55/montreal-metro-rent-map">GitHub</a></div></footer>
+<footer class="shell spread small"><div id="credit"></div><div class="row"><button id="revert"></button>&nbsp; · &nbsp;<a href="../">Arnaud Joakim</a>&nbsp; · &nbsp;<a href="https://github.com/arnoarno55/montreal-metro-rent-map">GitHub</a></div></footer>
 <dialog id="modal" aria-labelledby="title"></dialog>
 <script>
 'use strict';
@@ -293,7 +318,8 @@ const byRent=(a,b)=>(price(a)??Infinity)-(price(b)??Infinity)||byName(a,b);
 const lineName=k=>({0:T('All lines','Toutes'),1:T('Green','Verte'),2:'Orange',4:T('Yellow','Jaune'),5:T('Blue','Bleue')})[k];
 function labels(){
  document.documentElement.lang=fr?'fr-CA':'en-CA';
- document.title=T('Montréal Metro Rent Map | Compare rent by métro station','Carte des loyers du métro de Montréal | Comparer les loyers');
+ $('home-link').setAttribute('aria-label', T('Arnaud Joakim home','Accueil Arnaud Joakim'));
+ document.title=T('Montréal Metro Rent Map | Arnaud Joakim','Carte des loyers du métro de Montréal | Arnaud Joakim');
  document.querySelector('h1').textContent=T('Montréal Metro Rent Map','Loyers du métro de Montréal');
  button('share','share',T('Share','Partager'),true);button('guide','info',T('About the data','Les données'),true);
  $('lang').textContent=T('FR','EN');$('lang').setAttribute('aria-label',T('Français','English'));
@@ -404,10 +430,10 @@ function draw(reset=false){
  const visible=ids.filter(id=>{const [x,y]=place(id);return x>-20&&y>-20&&x<W+20&&y<H+20});
  for(const id of visible){
   const [x,y]=place(id),sel=id===s.base,pass=match(id),transfer=memberships(id).length>1,r=sel?10:transfer?dot*1.4:dot;
-  const stroke=sel?'#073f36':!pass?'#a9b4ad':transfer?'#153834':colors[memberships(id)[0]];
-  if(sel)art+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="#0b5f48" fill-opacity=".18" stroke="white" stroke-width="1.5"/>';
+  const stroke=sel?'#0B1833':!pass?'#a9b4ad':transfer?'#0B1833':colors[memberships(id)[0]];
+  if(sel)art+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="#1645B5" fill-opacity=".18" stroke="white" stroke-width="1.5"/>';
   art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(pass||sel?'white':'#e7e9e3')+'" stroke="'+stroke+'" stroke-width="'+(sel?3:2.6*sz)+'"/>';
-  if(sel||id===hover||(s.limit&&pass))art+='<circle cx="'+x+'" cy="'+y+'" r="'+(sel?5:dot*.6)+'" fill="#0b5142"/>';
+  if(sel||id===hover||(s.limit&&pass))art+='<circle cx="'+x+'" cy="'+y+'" r="'+(sel?5:dot*.6)+'" fill="#1645B5"/>';
   occupied.push([x-r-2,y-r-2,x+r+2,y+r+2]);
   hits.push('<g data-id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+Math.max(9,Math.min(21,16*scale))+'" fill="transparent"/></g>');
  }
@@ -431,7 +457,7 @@ function draw(reset=false){
   let [left,top]=rect;
   occupied.push([left,top,left+w,top+h]);
   const cx=left+w/2,cy=top+h/2;
-  labels.push('<g data-id="'+id+'"><rect x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="9" fill="'+(sel?'#103e36':'#fff')+'" stroke="'+(sel?'#07332d':id===hover?'#085c50':'#d5dfd7')+'" filter="url(#soft)"/><text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" font-weight="700" font-size="'+f+'" fill="'+(sel?'#fff':'#1a3536')+'">'+title+'</text><text x="'+cx+'" y="'+(cy+13)+'" text-anchor="middle" font-size="'+f+'" font-weight="700" fill="'+(sel?'#a4f4cc':'#076250')+'">'+cost+'</text></g>');
+  labels.push('<g data-id="'+id+'"><rect x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="9" fill="'+(sel?'#0B1833':'#fff')+'" stroke="'+(sel?'#0B1833':id===hover?'#1645B5':'#d5dfd7')+'" filter="url(#soft)"/><text x="'+cx+'" y="'+(cy-3)+'" text-anchor="middle" font-weight="700" font-size="'+f+'" fill="'+(sel?'#fff':'#0B1833')+'">'+title+'</text><text x="'+cx+'" y="'+(cy+13)+'" text-anchor="middle" font-size="'+f+'" font-weight="700" fill="'+(sel?'#FFC068':'#1645B5')+'">'+cost+'</text></g>');
  }
  svg.innerHTML=art+hits.join('')+labels.reverse().join('');
  $('plus').disabled=camera.z>=4.99;$('minus').disabled=camera.z<=1;
@@ -541,7 +567,7 @@ $('guide').onclick=()=>modal(T('How to read the map','Comment lire la carte'),T(
  '<p><b>Portrait du 9 au 13 décembre 2026.</b> Chaque station indique le loyer mensuel médian demandé en dollars canadiens pour la taille choisie. Les annonces se trouvent dans un rayon de 800 m à vol d’oiseau. Une annonce peut compter pour plusieurs stations. Les montants affichés peuvent différer des baux signés.</p><p><b>Couverture.</b> Lou-Ka publie des données par taille à partir de cinq annonces avec prix. Un tiret indique une donnée manquante. Les échantillons de moins de 20 annonces sont signalés. Jean-Drapeau sert de repère. La moitié centrale va du 25ᵉ au 75ᵉ percentile.</p><p><b>Navigation.</b> Faites glisser le plan ou pincez pour zoomer. Utilisez + ou la liste pour voir plus de stations. Les filtres de ligne et de budget limitent les suggestions. Vous pouvez toujours sélectionner une station hors budget ou faire une comparaison manuelle.</p><p><b>Distance.</b> Le trajet compte le moins d’arrêts possible, puis le moins de correspondances sur les quatre lignes, sans le REM. L’écart annuel correspond à douze fois l’écart mensuel. Vérifiez les annonces, le déménagement et les titres de transport.</p>')+
  '<p>'+out('https://www.lou-ka.com/en/near','Lou-Ka ↗')+' · '+out('https://www.stm.info/horaires-et-trajets/metro','STM ↗')+' · '+T('Independent project','Projet indépendant')+'</p>');
 $('share').onclick=()=>{
- const url=location.href;
+ const url=document.querySelector('link[rel="canonical"]').href+location.hash;
  modal(T('Share this view','Partager cette vue'),'<p><b>'+name(s.base)+' · '+sizes()[s.bed]+' · '+fmt(s.base)+'</b></p><p>'+T('The link includes your station, comparison, language, budget and filters.','Le lien comprend la station, la comparaison, la langue, le budget et les filtres.')+'</p><div class="box"><input id="link" aria-label="URL" readonly></div><button class="solid" id="copy">'+T('Copy link','Copier le lien')+'</button>');
  $('link').value=url;$('link').onclick=()=>$('link').select();
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent=T('Copied!','Copié !')}catch{$('link').select();$('copy').textContent=T('Select and copy the link above','Copiez le lien sélectionné')}};
@@ -552,5 +578,78 @@ function start(){
 window.addEventListener('hashchange',start);
 start();
 
+</script>
+<!-- Site analytics. No Google requests until the visitor opts in. -->
+<div id="aj-stats" hidden>
+  <button type="button" id="aj-options" aria-controls="aj-prompt" aria-expanded="false"></button>
+  <section id="aj-prompt" role="region" aria-labelledby="aj-message" hidden>
+    <p id="aj-message"></p>
+    <div><button type="button" id="aj-no"></button><button type="button" id="aj-yes"></button></div>
+  </section>
+</div>
+<script>
+(() => {
+  const get = id => document.getElementById('aj-' + id);
+  const key = 'aj.analytics.v1';
+  const disabled = 'ga-disable-G-ED4JSV6HV7';
+  let choice = null, started = false;
+  try { choice = localStorage.getItem(key); } catch {}
+  const prompt = get('prompt'), options = get('options');
+  function labels() {
+    const fr = document.documentElement.lang.startsWith('fr');
+    get('message').textContent = fr ? 'Autoriser les témoins Google Analytics pour mesurer les visites, le défilement et les clics vers d’autres sites ?' : 'Allow Google Analytics cookies to measure visits, scrolling and clicks to other sites?';
+    get('no').textContent = fr ? 'Refuser' : 'Decline';
+    get('yes').textContent = fr ? 'Accepter' : 'Allow';
+    options.textContent = (fr ? 'Mesure d’audience' : 'Analytics cookies') + (choice === 'yes' ? (fr ? ' · activée' : ' · on') : (fr ? ' · désactivée' : ' · off'));
+  }
+  function toggle(open) {
+    prompt.hidden = !open;
+    options.setAttribute('aria-expanded',String(open));
+  }
+  function start() {
+    if (choice !== 'yes' || location.protocol !== 'https:') return;
+    window[disabled] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments)}
+    gtag('consent',started ? 'update' : 'default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if (started) return;
+    started = true;
+    gtag('set',{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag('js',new Date());
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+    document.head.appendChild(script);
+  }
+  function stop() {
+    window[disabled] = true;
+    if (started) {
+      function gtag(){window.dataLayer.push(arguments)}
+      gtag('consent','update',{analytics_storage:'denied'});
+    }
+    if (!started) return;
+    for (const name of ['_ga','_ga_ED4JSV6HV7']) {
+      for (const suffix of ['', '; Domain=arnaudjoakim.com']) document.cookie = name+'=; Path=/; Max-Age=0'+suffix;
+    }
+  }
+  function update(value,save) {
+    const restore = prompt.contains(document.activeElement) && options.getBoundingClientRect().top < innerHeight;
+    choice = value;
+    if (save) { try { localStorage.setItem(key,choice); } catch {} }
+    toggle(!choice);
+    labels();
+    if (restore) options.focus({preventScroll:true});
+    if (choice === 'yes') start(); else stop();
+  }
+  options.onclick = () => { toggle(prompt.hidden); if (!prompt.hidden) get('no').focus(); };
+  get('no').onclick = () => update('no',true);
+  get('yes').onclick = () => update('yes',true);
+  window.addEventListener('storage', e => { if (e.key === key) update(e.newValue,false); });
+  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  labels();
+  get('stats').hidden = false;
+  toggle(choice !== 'yes' && choice !== 'no');
+  if (choice === 'yes') start();
+})();
 </script>
 </body></html>

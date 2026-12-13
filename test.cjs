@@ -29,5 +29,10 @@ assert.equal(all[87][81].t,1);assert.equal(all[87][108].t,2);
 assert.equal(all[91][106].d,2);assert.equal(all[91][110].d,1);
 assert.equal((db[91][5][0]-db[110][5][0])*12,1740);
 assert.equal(normalize(db[68][0]),'deleglise');
-assert(!file.match(/https?:\/\/(?!www.lou-ka.com|arnaudjoakim.com|www.stm.info|github.com|www.w3.org|scripts.sil.org)/));
+const tag='https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
+assert.equal(file.split(tag).length,2);
+assert(file.includes("if (choice === 'yes') start()"));
+const hosts=new Set(['www.lou-ka.com','arnaudjoakim.com','www.stm.info','github.com','www.w3.org','scripts.sil.org']);
+for (const match of file.replace(tag,'').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
 console.log('OK: 68 stations, 4624 station pairs, 260 price samples, accented search and annual savings');
+

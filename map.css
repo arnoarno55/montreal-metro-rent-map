@@ -1,0 +1,89 @@
+
+:root{--ink:var(--aj-midnight);--teal:var(--aj-royal);--muted:var(--aj-muted);--border:var(--aj-line);--pale:var(--aj-light);--paper:var(--aj-cream);font-family:var(--aj-text)}
+body{font-weight:450}header{background:var(--paper)}header .shell{min-height:83px}
+.joint{display:flex;align-items:center;gap:24px}
+.brand{padding-left:24px;border-left:1px solid var(--border)}
+h1,#detail h2,h3,dialog h2{font-family:var(--aj-display);font-weight:620;letter-spacing:-.025em}
+h1{font-size:clamp(22px,2vw,30px)}
+.nav button,.nav .solid,.visit{border-radius:50px}.solid:hover{background:var(--ink)}
+.outline,.box,#other{border-color:color-mix(in srgb,var(--ink) 55%,white)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline-color:var(--teal)}
+.box:focus-within{box-shadow:0 0 0 3px var(--aj-sky)}
+.box input::placeholder{color:var(--muted)}
+.tabs,#beds,.rangeTrack,.listhead{background:var(--pale)}
+.tabs button.on,#beds button.on{background:var(--teal);color:white}.tabs .on:hover{background:var(--ink);color:white}
+#diagram text{font-family:MetroSans,Arial,sans-serif}
+#map{background:var(--aj-cream)}.entry.selected,.saving,.opt:hover,.entry:hover,.highlight,button:hover,.linekey button.on,dialog button,#ideas select,#sort{background:var(--pale)}
+.entry.selected{box-shadow:inset 4px 0 var(--teal)}
+.linekey button.on{border-color:var(--teal)}
+.tag:not(.warn){color:var(--teal)}
+.saving{border-left:6px solid var(--aj-apricot)}
+.rangeTrack:before,.rangeTrack:after{background:var(--teal)}
+.amount{color:var(--teal);font-variant-numeric:tabular-nums}
+#detail h2{font-size:clamp(26px,2.1vw,32px)}
+footer .row{flex-wrap:wrap}
+@media(max-width:1100px){.nav .navtext{display:none}.nav .solid{padding-inline:13px}.brand{padding-left:15px}.joint{gap:15px}}
+@media(max-width:845px){.joint{align-items:flex-start;flex-direction:column;gap:7px}.joint .brand{border:none;padding:0}.joint .brand h1{max-width:none;font-size:21px}header .shell{padding-block:12px;min-height:75px}.nav .solid{padding-inline:10px}}
+@media(max-width:625px){header .shell{display:grid;grid-template-columns:1fr auto;gap:9px}.joint{display:contents}.joint .brand{grid-row:2;grid-column:1/-1}.joint .brand h1{font-size:26px}.nav{gap:5px}.nav button,.nav .solid{min-width:38px;min-height:38px;padding:0 7px}header .shell{padding:12px 0 15px}}
+@media(max-width:360px){.joint .brand h1{font-size:23px}.nav{gap:3px}.nav button,.nav .solid{min-width:35px;min-height:36px;padding:0 5px}}
+
+.aj-app{background:var(--aj-cream);color:var(--aj-midnight)}
+.aj-app header .brand{color:var(--aj-midnight)}
+.aj-app header h1{font-size:clamp(24px,2.2vw,32px);line-height:1.12}
+.aj-app .label{font-size:14px}
+.aj-app .box input:not([type=hidden]),.aj-app .box select{
+  min-height:44px;border:0;padding:0;background:transparent;
+  font:500 16px var(--aj-text);border-radius:0;box-shadow:none;outline:0
+}
+.aj-app .box{border-radius:12px;border-color:#657592}
+.aj-app .box:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.aj-app .nav button,.zooms button,.linekey button,.aj-app .tabs button{min-height:44px;min-width:44px}
+.aj-app #beds{height:auto}
+.aj-app #beds button{min-width:0}
+.aj-app .solid,.aj-app .solid:hover{background:var(--aj-royal);color:var(--aj-cream)}
+.aj-app .solid:hover{background:var(--aj-midnight)}
+.aj-app #detail h2{font-size:clamp(26px,2.1vw,32px)}
+.aj-app #detail{background:var(--aj-sky)}
+.aj-app #detail .rangeTrack{background:white}
+.aj-app #detail .tag:not(.warn){background:white}
+.aj-app #detail .amount{color:var(--aj-midnight)}
+.aj-app .panel{border-radius:20px}
+.aj-app h3{font-size:22px}
+.aj-app .srow,.aj-app .entry,.aj-app #sidebar{font-variant-numeric:tabular-nums}
+.aj-app .nav{flex-shrink:0}
+.aj-app dialog .solid{color:var(--aj-cream)}
+.aj-app #ideas select,.aj-app #sort{font-size:16px}
+.aj-app .l2{background:#aa4000}
+.aj-app .l5{background:#1957ae}
+.aj-app .l1{background:#006846}
+.aj-app .mapbadge{color:var(--ink)}
+.aj-app .zooms button:focus-visible,.aj-app #map:focus-visible{outline-offset:-4px}
+@media(max-width:850px) {
+  .aj-app .shell{width:min(720px,calc(100% - 40px))}
+  .aj-app header .shell{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0 18px}
+  .joint{display:contents}
+  .joint .brand{grid-row:2;grid-column:1/-1;padding:0;border:none}
+  .aj-app .joint .brand h1{max-width:none;font-size:clamp(24px,5.7vw,30px)}
+  .aj-app .nav button{padding-inline:7px}
+  .aj-app .label{font-size:13px}
+  .aj-app .nav .solid{padding-inline:9px}
+}
+@media(max-width:500px) {
+  .aj-app .nav{gap:2px}
+  .aj-app .nav button{padding-inline:5px}
+  .aj-app .filters,.aj-app .box,.aj-app .toolbar>*{min-width:0}
+  .aj-app .toolbar,.aj-app .linekey{flex-wrap:wrap;gap:6px}
+  .aj-app .toolbar .stamp{max-width:none}
+  .aj-app #mode button{padding-inline:8px}
+  .aj-app #mode{flex-shrink:0}
+  .aj-app #ideas select,.aj-app #sort{font-size:16px;min-height:44px}
+  .aj-app #searchwrap .opt{flex-wrap:wrap}
+  .aj-app .linekey button{padding-inline:4px}
+}
+@media(max-width:365px) {
+  .aj-app header .shell{gap:10px 3px}
+  .aj-app .aj-sign{gap:3px;font-size:17px}
+  .aj-app .nav{gap:1px}
+  .aj-app .nav button,.aj-app .nav .solid{padding-inline:4px}
+  .aj-app .filters{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}

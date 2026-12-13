@@ -15,8 +15,14 @@ How much might the advertised rent change if you moved one or two stops? Compare
 
 Open index.html directly or serve the directory using a static HTTP server. Run `node test.cjs` with Node 18 or later. The tests compare the routing logic with an independent all-pairs distance calculation and check every sample, search normalization and a savings example.
 
-The application is a single self-contained file with no analytics, keys, third-party calls on load or build step. The embedded font is a subset of DM Sans with its SIL Open Font License included in index.html. Links to external sites open only by user action.
+The map uses local data and a separate stylesheet. Google Tag Manager loads only after analytics consent on HTTPS. The embedded font is a subset of DM Sans with its SIL Open Font License included in index.html. Links to external sites open only by user action.
 
 ## Refresh
 
-Refresh the published snapshot manually from appropriately licensed sources before presenting newer figures. In the DATA constant each station has a name, source-page slug, calculation day and four entries for studio through three bedrooms. Entries contain median, listing count, lower quartile and upper quartile, in that order. Use null for a missing sample. Update the month, date range, coverage, test fixtures and both language versions together. Run the checks, review mobile and desktop, and publish only the verified index.html from the new commit.
+Refresh the published snapshot manually from appropriately licensed sources before presenting newer figures. In the DATA constant each station has a name, source-page slug, calculation day and four entries for studio through three bedrooms. Entries contain median, listing count, lower quartile and upper quartile, in that order. Use null for a missing sample. Update the month, date range, coverage, test fixtures and both language versions together. Run the checks, review mobile and desktop, and review both the mobile and desktop previews before merging.
+
+## Publishing
+
+Changes to `map.css`, `index.html` on `main` trigger **Publish to InMotion** in GitHub Actions. Deployment code changes also trigger a check. Review changes on a branch first. A merge is a release. The workflow previews phone and desktop layouts with the shared /brand/ assets, then publishes only the listed files and checks their live bytes over HTTPS. No hosting password is stored in GitHub.
+
+To retry, run the workflow manually on the latest main. To roll back, revert the affected files on main. A direct cPanel change pauses deployment if it conflicts with GitHub. Reconcile both copies first. New filenames require a matching change to the server allowlist, client and workflow. For local checks, run `python3 -I deploy.py check` with Python 3.10+, Node and Chrome available. The deployed page uses the site's shared /brand/ directory.
