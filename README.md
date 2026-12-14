@@ -15,7 +15,7 @@ How much might the advertised rent change if you moved one or two stops? Compare
 
 Open index.html directly or serve the directory using a static HTTP server. Run `node test.cjs` with Node 18 or later. The tests compare the routing logic with an independent all-pairs distance calculation and check every sample, search normalization and a savings example.
 
-The map uses local data and a separate stylesheet. Google Tag Manager loads only after analytics consent on HTTPS. The embedded font is a subset of DM Sans with its SIL Open Font License included in index.html. Links to external sites open only by user action.
+The map uses local data and a separate stylesheet. The production site uses Google Tag Manager for GA4 measurement without a popup. The footer lets visitors opt out. The tag respects earlier opt-outs and Global Privacy Control. The embedded font is a subset of DM Sans with its SIL Open Font License included in index.html. Links to external sites open only by user action.
 
 ## Refresh
 
