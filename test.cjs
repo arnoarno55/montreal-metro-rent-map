@@ -2,7 +2,10 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const file=fs.readFileSync(__dirname+'/index.html','utf8');
-const logic=file.split('<script>')[1].split('const icons=')[0];
+const scripts=Array.from(file.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi),m=>m[1]);
+const app=scripts.filter(script=>script.includes('const icons='));
+assert.equal(app.length,1,'Expected one map application script');
+const logic=app[0].split('const icons=')[0];
 const {db,ids,coords,routes,distances,normalize}=vm.runInNewContext(logic+';({db,ids,coords,routes,distances,normalize})');
 assert.equal(ids.length,68);
 assert.equal(new Set(ids.map(i=>db[i][1])).size,68);
@@ -31,7 +34,21 @@ assert.equal((db[91][5][0]-db[110][5][0])*12,1740);
 assert.equal(normalize(db[68][0]),'deleglise');
 const tag='https://www.googletagmanager.com/gtm.js?id=GTM-WFVJDPRF';
 assert.equal(file.split(tag).length,2);
-assert(file.includes("if (choice === 'yes') start()"));
+assert(!file.includes('aj-prompt'));
+const analytics=scripts.find(script=>script.includes(tag));
+for(const [host,prior,gpc,expected] of [
+  ['arnaudjoakim.com',null,false,1],['arnaudjoakim.com','no',false,0],
+  ['arnaudjoakim.com',null,true,0],['localhost',null,false,0]
+]){
+  const loaded=[];
+  vm.runInNewContext(analytics,{
+    window:{},location:{hostname:host,protocol:'https:',origin:'https://'+host,pathname:'/montreal-metro-rent-map/'},
+    navigator:{globalPrivacyControl:gpc},localStorage:{getItem:k=>k==='aj.analytics.v1'?prior:null},
+    document:{createElement:()=>({}),head:{appendChild:s=>loaded.push(s.src)},addEventListener(){}},
+    addEventListener(){}
+  });
+  assert.deepEqual(loaded,expected?[tag]:[]);
+}
 const hosts=new Set(['www.lou-ka.com','arnaudjoakim.com','www.stm.info','github.com','www.w3.org','scripts.sil.org']);
 for (const match of file.replace(tag,'').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
 console.log('OK: 68 stations, 4624 station pairs, 260 price samples, accented search and annual savings');
