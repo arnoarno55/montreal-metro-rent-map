@@ -221,6 +221,47 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
   const layer = window.dataLayer = window.dataLayer || [];
   function tag() { layer.push(arguments); }
 
+  // Fixed labels only. Reuse the GA4 destination initialized by the GTM container.
+  const tool = 'montreal-metro-rent-map';
+  const bindings = [
+    {
+      "[data-bed]": "size_change",
+      "[data-line]": "line_change",
+      "[data-view]": "view_change",
+      "#lang": "language_change",
+      "#reset,#revert": "reset",
+      "#share": "share_open",
+      "#guide": "guide_open",
+      "#fit": "map_fit",
+      ".visit": "listing_open"
+    },
+    {
+      "#other": "comparison_open",
+      "#radius": "radius_change",
+      "#sort": "sort_change",
+      "#budget": "budget_apply"
+    }
+  ];
+  function usage(action, name = 'app_action', app = tool) {
+    if (!allowed || !loaded || window[disabled] || navigator.globalPrivacyControl === true) return;
+    try { if (localStorage.getItem(key) === 'no') return; } catch {}
+    tag('event', name, {send_to:'G-ED4JSV6HV7', tool_name:app, tool_action:action});
+  }
+  ['click','change'].forEach((type, group) => {
+    document.addEventListener(type, e => {
+      if (!e.isTrusted || !(e.target instanceof Element)) return;
+      const el = e.target;
+      if (el.closest('a.aj-sign')) return usage('return_home');
+      for (const [selector, action] of Object.entries(bindings[group])) {
+        if (el.closest(selector)) return usage(action);
+      }
+    },true);
+  });
+
+  const localActions = new Set(["station_select","link_copy_success"]);
+  window.ajUsage = action => { if (localActions.has(action)) usage(action); };
+
+
   function render() {
     if (!button) return;
     const fr = document.documentElement.lang.startsWith('fr');
@@ -243,7 +284,7 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
         let referrer = '';
         try {
           const from = new URL(document.referrer);
-          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin + from.pathname;
+          if (from.protocol === 'https:' || from.protocol === 'http:') referrer = from.origin;
         } catch {}
         tag('set', {
           page_referrer: referrer,
@@ -615,6 +656,7 @@ search.onkeydown=e=>{
  for(const el of suggest.children){let active=el.id==='opt'+choices[index];el.setAttribute('aria-selected',active);el.classList.toggle('highlight',active);if(active){el.scrollIntoView({block:'nearest'});search.setAttribute('aria-activedescendant',el.id)}}
 };
 function select(id,recenter=true){
+ window.ajUsage?.('station_select');
  closeSearch();search.blur();hover=0;s.base=id;s.other=0;
  if(s.route&&!routes[s.route].includes(id))s.route=0;
  if(recenter&&s.mode==='map'){[camera.x,camera.y]=camera.z>1?coords[id]:[500,330]}
@@ -652,7 +694,7 @@ $('share').onclick=()=>{
  const url=document.querySelector('link[rel="canonical"]').href+location.hash;
  modal(T('Share this view','Partager cette vue'),'<p><b>'+name(s.base)+' · '+sizes()[s.bed]+' · '+fmt(s.base)+'</b></p><p>'+T('The link includes your station, comparison, language, budget and filters.','Le lien comprend la station, la comparaison, la langue, le budget et les filtres.')+'</p><div class="box"><input id="link" aria-label="URL" readonly></div><button class="solid" id="copy">'+T('Copy link','Copier le lien')+'</button>');
  $('link').value=url;$('link').onclick=()=>$('link').select();
- $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent=T('Copied!','Copié !')}catch{$('link').select();$('copy').textContent=T('Select and copy the link above','Copiez le lien sélectionné')}};
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);window.ajUsage?.('link_copy_success');$('copy').textContent=T('Copied!','Copié !')}catch{$('link').select();$('copy').textContent=T('Select and copy the link above','Copiez le lien sélectionné')}};
 };
 function start(){
  read();labels();render(true);document.fonts.ready.then(()=>draw());
