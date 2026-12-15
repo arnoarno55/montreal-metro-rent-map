@@ -267,10 +267,6 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
     const fr = document.documentElement.lang.startsWith('fr');
     button.textContent = fr ? (allowed ? 'Désactiver les statistiques' : 'Activer les statistiques')
                             : (allowed ? 'Turn off analytics' : 'Turn on analytics');
-    if (navigator.globalPrivacyControl === true) {
-      button.disabled = true;
-      button.textContent = fr ? 'Statistiques désactivées par votre navigateur' : 'Analytics disabled by your browser';
-    }
   }
   function apply() {
     window[disabled] = !allowed;
@@ -354,7 +350,8 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
     }
     languageLink();
     new MutationObserver(languageLink).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-    bar.append(policy, button);
+    bar.appendChild(policy);
+    if (navigator.globalPrivacyControl !== true) bar.appendChild(button);
     document.body.appendChild(bar);
     new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   }, {once:true});
