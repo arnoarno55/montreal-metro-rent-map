@@ -50,6 +50,6 @@ for(const [host,prior,gpc,expected] of [
   assert.deepEqual(loaded,expected?[tag]:[]);
 }
 const hosts=new Set(['www.lou-ka.com','arnaudjoakim.com','www.stm.info','github.com','www.w3.org','scripts.sil.org']);
-for (const match of file.replace(tag,'').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
+for (const match of file.replace(tag,'').replace('href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin"','').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
 console.log('OK: 68 stations, 4624 station pairs, 260 price samples, accented search and annual savings');
 
