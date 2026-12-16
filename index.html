@@ -436,7 +436,7 @@ const lookup=s=>ids.find(id=>db[id][1]===s);
 let s,fr,dist;
 function read(){
  const p=new URLSearchParams(location.hash.slice(1));
- fr=p.get('lang')==='fr'||(!p.has('lang')&&navigator.language.toLowerCase().startsWith('fr'));
+ fr=p.get('lang')==='fr'||(!p.has('lang')&&(()=>{try{return localStorage.getItem('aj.language.v1')==='fr'}catch{return false}})());
  const num=(k,arr,def)=>p.has(k)&&arr.includes(+p.get(k))?+p.get(k):def;
  s={...init,base:lookup(p.get('station'))||91,other:lookup(p.get('compare'))||0,bed:num('beds',[0,1,2,3],2),route:num('line',[0,1,2,4,5],0),mode:p.get('view')==='list'?'list':'map',radius:num('stops',[1,2,3,5,8,99],2),sort:num('sort',[0,1,2,3],0),limit:/^\d{1,5}$/.test(p.get('budget'))?+p.get('budget'):0};
  if(s.other===s.base||!price(s.other)||!price(s.base))s.other=0;
@@ -707,7 +707,7 @@ document.addEventListener('click',e=>{
 $('budget').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,5);e.target.value=v;s.limit=+v;s.other=0;render();$('list').scrollTop=0};
 $('budget').onblur=()=>{$('budget').value=s.limit||''};
 $('sort').onchange=e=>{s.sort=+e.target.value;showRows();$('list').scrollTop=0;save()};
-$('lang').onclick=()=>{fr=!fr;labels();render()};
+$('lang').onclick=()=>{fr=!fr;try{localStorage.setItem('aj.language.v1',fr?'fr':'en')}catch{}labels();render()};
 $('reset').onclick=$('revert').onclick=()=>{s={...init};render(true);window.scrollTo(0,0)};
 function modal(title,html){
  $('modal').innerHTML='<div class="spread"><h2 id="title">'+title+'</h2><button id="close"></button></div>'+html;
