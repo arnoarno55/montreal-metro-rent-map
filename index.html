@@ -707,7 +707,7 @@ document.addEventListener('click',e=>{
 $('budget').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,5);e.target.value=v;s.limit=+v;s.other=0;render();$('list').scrollTop=0};
 $('budget').onblur=()=>{$('budget').value=s.limit||''};
 $('sort').onchange=e=>{s.sort=+e.target.value;showRows();$('list').scrollTop=0;save()};
-$('lang').onclick=()=>{fr=!fr;try{localStorage.setItem('aj.language.v1',fr?'fr':'en')}catch{}labels();render()};
+$('lang').onclick=()=>{fr=!fr;try{if(location.protocol!=='file:')localStorage.setItem('aj.language.v1',fr?'fr':'en')}catch{}labels();render()};
 $('reset').onclick=$('revert').onclick=()=>{s={...init};render(true);window.scrollTo(0,0)};
 function modal(title,html){
  $('modal').innerHTML='<div class="spread"><h2 id="title">'+title+'</h2><button id="close"></button></div>'+html;
