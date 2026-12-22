@@ -369,6 +369,8 @@ dialog::backdrop{background:#0c292a77}dialog h2{letter-spacing:-.9px;font-size:2
 @media(max-width:800px){#aj-end .aj-row{align-items:flex-start;flex-direction:column;gap:14px}#aj-end .aj-group{gap:5px 20px}#aj-end .aj-bottom{flex-direction:column-reverse;gap:8px;margin-top:20px}#aj-end .aj-base{padding-block:26px}#aj-end .aj-name{font-size:22px}}
 @media print{#aj-end{display:none}}
 </style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Montréal Metro Rent Map","url":"https://arnaudjoakim.com/montreal-metro-rent-map/","inLanguage":["en-CA","fr-CA"],"operatingSystem":"Web"}]</script>
+<style>.related-tool{clear:both;padding:1rem;text-align:center;background:var(--aj-cream,#fffaf2);font:600 1rem/1.5 var(--aj-text,sans-serif)}.related-tool a{color:var(--aj-royal,#1645b5);text-decoration:underline}.related-tool a:focus-visible{outline:3px solid currentColor;outline-offset:3px}html:lang(fr) .related-tool [lang=en],html:not(:lang(fr)) .related-tool [lang=fr]{display:none}</style>
 </head>
 <body class="aj-app">
 <header><div class="shell"><div class="joint"><a class="aj-sign" id="home-link" href="../" aria-label="Arnaud Joakim home"><img width="42" height="42" src="../brand/pilot-light.svg" alt="">Arnaud Joakim</a><a class="brand" href="./"><h1>Montréal Metro Rent Map</h1></a></div><nav class="nav"><button id="guide"></button><button class="outline" id="lang">FR</button><button class="solid" id="share"></button></nav></div></header>
@@ -468,6 +470,9 @@ const eligible=()=>ids.filter(i=>price(i)&&match(i));
 const byRent=(a,b)=>(price(a)??Infinity)-(price(b)??Infinity)||byName(a,b);
 const lineName=k=>({0:T('All lines','Toutes'),1:T('Green','Verte'),2:'Orange',4:T('Yellow','Jaune'),5:T('Blue','Bleue')})[k];
 function labels(){
+ const summary=document.querySelector('meta[name="description"]');
+ summary.dataset.en ||= summary.content;
+ summary.content=T(summary.dataset.en,'Comparez les loyers demandés à moins de 800 m des stations du métro de Montréal. Filtrez les logements par budget, nombre de chambres et ligne de métro.');
  document.documentElement.lang=fr?'fr-CA':'en-CA';
  $('home-link').setAttribute('aria-label', T('Arnaud Joakim home','Accueil Arnaud Joakim'));
  document.title=T('Montréal Metro Rent Map | Arnaud Joakim','Carte des loyers du métro de Montréal | Arnaud Joakim');
@@ -731,6 +736,7 @@ window.addEventListener('hashchange',start);
 start();
 
 </script>
+<aside translate="no" class="related-tool"><a lang="en" href="/city-quests/montreal/">Montréal architecture walks</a><a lang="fr" href="/city-quests/fr/montreal/">Balades architecturales à Montréal</a></aside>
 <div id="aj-end" role="contentinfo">
   <div class="aj-base">
     <div class="aj-row">
