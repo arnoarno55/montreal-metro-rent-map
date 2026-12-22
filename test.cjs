@@ -50,6 +50,14 @@ for(const [host,prior,gpc,expected] of [
   assert.deepEqual(loaded,expected?[tag]:[]);
 }
 const hosts=new Set(['www.lou-ka.com','arnaudjoakim.com','www.stm.info','github.com','www.w3.org','scripts.sil.org']);
-for (const match of file.replace(tag,'').replace('href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin"','').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
+// The JSON-LD vocabulary is an identifier. Keep checking all resource URLs.
+const schemaTag=file.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+assert(schemaTag,'Missing application metadata');
+const [appInfo]=JSON.parse(schemaTag[1]);
+assert.equal(appInfo['@context'],'https://schema.org');
+assert.equal(appInfo['@type'],'WebApplication');
+assert.equal(appInfo.url,'https://arnaudjoakim.com/montreal-metro-rent-map/');
+const checked=file.replace(schemaTag[0],schemaTag[0].replace('"@context":"https://schema.org"',''));
+for (const match of checked.replace(tag,'').replace('href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin"','').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
 console.log('OK: 68 stations, 4624 station pairs, 260 price samples, accented search and annual savings');
 
