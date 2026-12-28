@@ -50,6 +50,12 @@ for(const [host,prior,gpc,expected] of [
   assert.deepEqual(loaded,expected?[tag]:[]);
 }
 const hosts=new Set(['www.lou-ka.com','arnaudjoakim.com','www.stm.info','github.com','www.w3.org','scripts.sil.org']);
-for (const match of file.replace(tag,'').replace('href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin"','').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
+// Schema vocabulary is metadata. Keep checking every other URL, including JSON-LD links.
+const checked=file.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (_, data)=>{
+  const items=JSON.parse(data);
+  for(const item of [].concat(items)) assert.equal(item['@context'],'https://schema.org');
+  return data.replaceAll('"@context":"https://schema.org"','');
+});
+for (const match of checked.replace(tag,'').replace('href="https://www.linkedin.com/in/arnaudjoakim/" data-foot="linkedin"','').matchAll(/https?:\/\/([^/\s"'<>]+)/g)) assert(hosts.has(match[1]),'Unexpected host '+match[1]);
 console.log('OK: 68 stations, 4624 station pairs, 260 price samples, accented search and annual savings');
 
