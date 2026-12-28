@@ -26,3 +26,9 @@ Refresh the published snapshot manually from appropriately licensed sources befo
 Changes to `map.css`, `index.html` on `main` trigger **Publish to InMotion** in GitHub Actions. Deployment code changes also trigger a check. Review changes on a branch first. A merge is a release. The workflow previews phone and desktop layouts with the shared /brand/ assets, then publishes only the listed files and checks their live bytes over HTTPS. No hosting password is stored in GitHub.
 
 To retry, run the workflow manually on the latest main. To roll back, revert the affected files on main. A direct cPanel change pauses deployment if it conflicts with GitHub. Reconcile both copies first. New filenames require a matching change to the server allowlist, client and workflow. For local checks, run `python3 -I deploy.py check` with Python 3.10+, Node and Chrome available. The deployed page uses the site's shared /brand/ directory.
+
+## 2026-12-27 · Bilingual URLs
+
+English pages use the original root paths. French equivalents use /fr/ with self-canonical URLs and reciprocal language links. Keep both versions in sync. The registered release file list is unchanged. Routing and separately hosted translations are maintained at domain level.
+
+For recovery, compare against fec08db9e702c85f860769a7b7671e452e6f01d8 before reverting the migration commit. Coordinate the domain routing and sitemap rollback with the page restoration. Keep the new destinations available for cached redirects. Verify both direct loads, language switches, local links, metadata and the main interaction over HTTPS.
