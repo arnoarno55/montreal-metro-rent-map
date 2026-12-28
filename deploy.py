@@ -81,6 +81,8 @@ def preview(release):
         for name,data in release.items():
             (root / name).write_bytes(data)
         html = (root / 'index.html').read_text(encoding='utf8')
+        # Mirror public root-relative assets inside the isolated file preview.
+        html = re.sub(r'((?:src|href)=")/(?!/)', lambda m: m[1] + site.as_uri() + '/', html)
         checks = """<script>
         addEventListener('load', async () => {
           await document.fonts.ready;
